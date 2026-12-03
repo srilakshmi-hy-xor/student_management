@@ -21,10 +21,14 @@ private:
  
 public:
     void addStudent(string name, int marks) {
-        Student s(name, marks);
-        students.push_back(s);
-        cout << "Student added successfully!" << endl;
+    if (marks < 0 || marks > 100) {
+        cout << "Invalid marks!" << endl;
+        return;
     }
+ 
+    students.push_back(Student(name, marks));
+    cout << "Student added successfully!" << endl;
+}
  
     void displayStudents() {
         for (int i = 0; i <= students.size(); i++) {
